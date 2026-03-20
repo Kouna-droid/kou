@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ad Tracking Dashboard</title>
+    <style>
+        :root { --loss: #ffebee; --loss-text: #c62828; --profit: #f3e5f5; --profit-text: #7b1fa2; --neutral: #f9fbe7; --neutral-text: #9e9d24; }
+        body { font-family: 'Tahoma', sans-serif; background: #f0f2f5; padding: 20px; display: flex; justify-content: center; }
+        .app-container { width: 100%; max-width: 500px; background: white; padding: 20px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .input-card { background: #f8f9fa; padding: 15px; border-radius: 12px; margin-bottom: 20px; border: 1px solid #eee; }
+        input { width: 100%; padding: 12px; margin: 5px 0; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; font-size: 16px; }
+        button { width: 100%; padding: 12px; background: #000; color: #fff; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 10px; font-size: 16px; }
+        .dashboard-grid { display: flex; flex-direction: column; gap: 10px; }
+        .date-row { display: flex; align-items: center; gap: 8px; padding: 10px; border-bottom: 1px solid #f0f0f0; }
+        .date-label { font-size: 12px; color: #888; width: 85px; font-weight: bold; }
+        .status-box { flex: 1; padding: 10px; border-radius: 8px; text-align: center; font-size: 14px; }
+        .status-box p { margin: 0; font-weight: bold; }
+        .loss { background-color: var(--loss); color: var(--loss-text); }
+        .profit { background-color: var(--profit); color: var(--profit-text); }
+        .neutral { background-color: var(--neutral); color: var(--neutral-text); }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <h3 style="text-align:center;">📊 บันทึกค่าแอดรายวัน</h3>
+    <div class="input-card">
+        <label>วันที่</label><input type="date" id="d">
+        <input type="number" id="a" placeholder="ค่าแอดที่จ่ายไป (บาท)">
+        <input type="number" id="s" placeholder="ยอดขายที่ได้ (บาท)">
+        <input type="number" id="o" placeholder="จำนวนออเดอร์">
+        <button onclick="add()">บันทึกข้อมูล</button>
+    </div>
+    <div id="board" class="dashboard-grid"></div>
+</div>
+<script>
+    function add() {
+        const d = document.getElementById('d').value || 'วันนี้';
+        const a = parseFloat(document.getElementById('a').value) || 0;
+        const s = parseFloat(document.getElementById('s').value) || 0;
+        const o = document.getElementById('o').value || 0;
+        let cls = 'neutral', txt = 'เสมอตัว';
+        const roas = s / a;
+        if(s == 0 || roas < 1.5) { cls = 'loss'; txt = 'ขาดทุน'; }
+        else if(roas >= 3) { cls = 'profit'; txt = 'กำไรดีมาก'; }
+        const html = `<div class="date-row"><div class="date-label">${d}</div><div class="status-box ${cls}"><p>${txt}</p><span>Ads: ${a.toLocaleString()}</span> <small>(${o} ออเดอร์)</small></div></div>`;
+        document.getElementById('board').insertAdjacentHTML('afterbegin', html);
+        document.getElementById('a').value = ''; document.getElementById('s').value = ''; document.getElementById('o').value = '';
+    }
+</script>
+</body>
+</html>
+ฆ
